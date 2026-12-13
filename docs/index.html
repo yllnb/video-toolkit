@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视频工具集 · 本地版 — 免费开源的视频下载与处理工具</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1f2430;--sub:#5b6472;--line:#e5e7eb;--accent:#2563eb;--green:#059669;--amber:#d97706}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:64px 0 56px;text-align:center}
+header h1{font-size:36px;font-weight:600;letter-spacing:1px}
+header p{font-size:16px;opacity:.92;margin-top:12px}
+.badges{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:5px 14px;font-size:13px}
+.btn{display:inline-block;margin-top:26px;background:#fff;color:var(--accent);border-radius:10px;padding:12px 28px;font-weight:600;font-size:15px;transition:.15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);margin-left:10px}
+section{padding:44px 0}
+section h2{font-size:24px;font-weight:600;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.03)}
+.card h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.card p{color:var(--sub);font-size:14px}
+.card .ic{font-size:26px;margin-bottom:8px}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:18px 20px;overflow:auto;font-size:13px;line-height:1.7;margin:14px 0}
+code{font-family:Consolas,Monaco,monospace}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:14px 18px;font-size:14px;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f1f5f9;font-weight:600}
+img.preview{width:100%;border:1px solid var(--line);border-radius:12px;margin-top:16px}
+ul{margin-left:22px;color:var(--sub);font-size:15px}
+li{margin:6px 0}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:36px 0;border-top:1px solid var(--line);margin-top:30px}
+.repo{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:14px 18px;font-family:Consolas,monospace;font-size:14px;display:inline-block;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🎬 视频工具集 · 本地版</h1>
+    <p>一站式视频下载与处理工具 · 完全本地运行 · 无授权锁</p>
+    <div class="badges">
+      <span class="badge">✓ 无试用期</span>
+      <span class="badge">✓ 无联网验证</span>
+      <span class="badge">✓ 数据只在本地</span>
+      <span class="badge">✓ MIT 开源</span>
+    </div>
+    <a class="btn" href="https://github.com/yllnb/video-toolkit">查看源码</a>
+    <a class="btn ghost" href="https://github.com/yllnb/video-toolkit/archive/refs/heads/main.zip">下载 ZIP</a>
+  </div>
+</header>
+
+<div class="wrap">
+<section>
+  <h2>为什么做这个</h2>
+  <p style="color:var(--sub);font-size:15px;margin-top:16px">市面上部分「视频搬运」工具把开源内核套壳后，加了硬编码的到期时间锁和服务端授权，功能被锁住还要收费。本项目采用完全相同的开源内核，去掉一切授权层——本地运行，源码透明，随便用。</p>
+  <img class="preview" src="preview.png" alt="界面预览">
+</section>
+
+<section>
+  <h2>四大功能</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">📱</div><h3>抖音搬家</h3><p>视频/图集下载、去水印，支持主页/作品/合集，可配 Cookie 下载点赞收藏内容。</p></div>
+    <div class="card"><div class="ic">🌐</div><h3>多平台下载</h3><p>YouTube、Bilibili、TikTok、小红书、微博等上千平台，清晰度可选、批量下载。</p></div>
+    <div class="card"><div class="ic">✂️</div><h3>视频去重</h3><p>翻转、旋转、变速、边缘裁剪、色彩微调等差异化处理。</p></div>
+    <div class="card"><div class="ic">🚀</div><h3>多平台发布</h3><p>打开官方创作中心，登录态本地保存，发布动作手动确认以规避风控。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>快速开始</h2>
+  <p style="color:var(--sub);font-size:15px;margin-bottom:8px">环境要求：Windows 10/11、Python 3.9+、FFmpeg</p>
+  <pre><code>git clone https://github.com/yllnb/video-toolkit.git
+cd video-toolkit
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+
+# Windows 双击 启动工具集.vbs，或：
+python app/server.py
+# 浏览器打开 http://127.0.0.1:8765/</code></pre>
+  <div class="note">💡 Windows 用户可直接双击 <code>启动工具集.vbs</code>，会自动启动服务并打开浏览器，无需敲命令。</div>
+</section>
+
+<section>
+  <h2>技术栈</h2>
+  <table>
+    <tr><th>用途</th><th>开源项目</th></tr>
+    <tr><td>多平台下载内核</td><td><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> + yt-dlp-ejs</td></tr>
+    <tr><td>抖音批量能力</td><td><a href="https://github.com/Johnserf-Seed/f2">f2</a></td></tr>
+    <tr><td>浏览器自动化</td><td><a href="https://github.com/g1879/DrissionPage">DrissionPage</a></td></tr>
+    <tr><td>视频处理</td><td><a href="https://ffmpeg.org/">FFmpeg</a></td></tr>
+    <tr><td>本地服务与界面</td><td>Flask + 原生 HTML/CSS/JS</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>免责声明</h2>
+  <ul>
+    <li>仅用于个人学习与合法用途，请遵守各平台服务条款与当地法律法规。</li>
+    <li>请尊重视频版权，仅下载你有权获取的内容。</li>
+    <li>使用本工具产生的一切后果（账号风险、版权纠纷等）由使用者自行承担。</li>
+    <li>本项目与 AutoX 及原作者无任何关联，不包含其任何商业授权代码。</li>
+  </ul>
+</section>
+
+<section style="text-align:center">
+  <div class="repo">https://github.com/yllnb/video-toolkit</div>
+</section>
+</div>
+
+<footer>视频工具集 · 本地版 · MIT License © 2026 yllnb</footer>
+</body>
+</html>
