@@ -21,6 +21,23 @@
 
 所有任务都有实时日志和任务历史，界面里可以直接查看进度和结果。
 
+## 详细文档
+
+每个功能都有独立的详细文档：
+
+| 文档 | 内容 |
+|---|---|
+| [01 · 抖音搬家](docs/01-douyin.md) | 链接类型、下载模式、Cookie 三种配法、f2 批量命令、FAQ |
+| [02 · 多平台下载](docs/02-download.md) | 支持平台、清晰度选择、批量下载、Cookie/代理、命令行进阶 |
+| [03 · 视频去重](docs/03-process.md) | 各项滤镜说明、常见去重组合、FFmpeg 命令示例 |
+| [04 · 多平台发布](docs/04-publish.md) | 支持平台、登录态管理、多平台文案建议、风控说明 |
+| [视频教程脚本](docs/VIDEO-TUTORIAL.md) | 3 分钟演示视频的分镜脚本与录制建议 |
+| [GIF 快速演示](docs/quickstart.gif) | 启动 → 下载 → 进度 → 完成 的动图演示 |
+
+参与开发请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，版本变更见 [CHANGELOG.md](CHANGELOG.md)。
+
+![快速演示](docs/quickstart.gif)
+
 ## 安装
 
 ### 环境要求
