@@ -78,6 +78,34 @@ def log(tid, msg):
     t["q"].put(line)
 
 
+def resolve_cookie(cookie, tid=None):
+    """把 Cookie 输入解析为 yt-dlp 可用的参数。
+    - 已存在的文件路径 -> cookiefile
+    - 'browser:chrome' 形式 -> cookiesfrombrowser
+    - Netscape 格式文本 -> 写入临时 cookie 文件
+    返回 dict,可直接 update 到 ydl_opts。
+    """
+    if not cookie:
+        return {}
+    c = cookie.strip()
+    if c.startswith("browser:"):
+        return {"cookiesfrombrowser": (c.split(":", 1)[1].strip(),)}
+    if Path(c).exists():
+        return {"cookiefile": c}
+    # 当作文本内容写入临时文件
+    if "# Netscape HTTP Cookie File" not in c and "=".split(c)[0] == c:
+        pass
+    tmpdir = LOGS / "cookies"
+    tmpdir.mkdir(parents=True, exist_ok=True)
+    f = tmpdir / f"cookie_{uuid.uuid4().hex[:8]}.txt"
+    header = "# Netscape HTTP Cookie File\n"
+    body = c if "# Netscape HTTP Cookie File" in c else header + c + "\n"
+    f.write_text(body, encoding="utf-8")
+    if tid:
+        log(tid, f"Cookie 已保存到临时文件: {f.name}")
+    return {"cookiefile": str(f)}
+
+
 class YdlLogger:
     """把 yt_dlp 的日志输出到任务日志。"""
     def __init__(self, tid):
@@ -218,8 +246,7 @@ def api_douyin():
             "progress_hooks": [],
             "ffmpeg_location": FFMPEG_DIR,
         }
-        if cookie and Path(cookie).exists():
-            ydl_opts["cookiefile"] = cookie
+        ydl_opts.update(resolve_cookie(cookie, tid))
 
         def hook(p):
             if p.get("status") == "downloading":
@@ -271,8 +298,7 @@ def api_download():
             "logger": YdlLogger(tid),
             "ffmpeg_location": FFMPEG_DIR,
         }
-        if cookie and Path(cookie).exists():
-            ydl_opts["cookiefile"] = cookie
+        ydl_opts.update(resolve_cookie(cookie, tid))
         if proxy:
             ydl_opts["proxy"] = proxy
 
