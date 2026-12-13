@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+
+# 运行时数据(不提交个人数据与凭据)
+downloads/
+output/
+logs/
+browser_profile/
+config.json
+cookies.txt
+*.cookie
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
